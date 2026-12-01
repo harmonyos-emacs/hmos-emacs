@@ -23,6 +23,9 @@ emacs/        GNU Emacs 源码（git submodule，基于 emacs-31.1 的 OHOS 移�
 app/          Homacs HAP 工程（bundle: emacs.hmos.org）
   entry/src/main/cpp/           libentry.so：NAPI、XComponent、surface/输入桥
   entry/src/main/ets/           ArkTS：GUI 页面、启动/runtime 安装
+  native-exec/tools/            随 HAP libs 分发、runtime/libexec stub 指向的程序源码
+  native-exec/busybox-ohos.config       busybox 固定配置（third_party）
+  native-exec/busybox-compat/           busybox 的 OHOS 头兼容
   certs/                       CA bundle 源文件
 renderer/     per-frame 原生 renderer（静态链接进 libemacs_gui.so）
 scripts/      交叉编译、链接、runtime 打包、打包/签名公共层、部署、检查
@@ -42,6 +45,14 @@ docs 顶层保持平铺；`testing/` 保留固定路径。
 | 改 Emacs OHOS 后端、renderer、RIF、frame 几何 | [docs/emacs-architecture.md](docs/emacs-architecture.md) |
 | 查/改 OHOS 专属 Lisp/C 接口、host request ABI | [docs/ohos-api.md](docs/ohos-api.md) |
 | 判断当前能做什么、哪些是 BLOCKED | [docs/capabilities.md](docs/capabilities.md) |
+| 改 subprocess / bundled ELF loader | [docs/bundled-elf-architecture.md](docs/bundled-elf-architecture.md)、[docs/emacs-architecture.md](docs/emacs-architecture.md) §19、[docs/tasks/bundled-elf.md](docs/tasks/bundled-elf.md) |
+| 规划子进程 / 运行时工具路线 | [docs/tasks/runtime-subprocess-roadmap.md](docs/tasks/runtime-subprocess-roadmap.md) |
+| 按工作流矩阵验收运行时 | [docs/tasks/workflow-matrix.md](docs/tasks/workflow-matrix.md) |
+| 规划/验收受控工具闭包 | [docs/tasks/toolset-closure.md](docs/tasks/toolset-closure.md) |
+| 规划 DSH 本机 HAP 服务 | [docs/tasks/dsh-hap.md](docs/tasks/dsh-hap.md) |
+| 规划原生 Node HAP 运行时 | [docs/tasks/node-runtime.md](docs/tasks/node-runtime.md) |
+| 从 Harmonybrew 借鉴（仅参考） | [docs/tasks/harmonybrew-integration.md](docs/tasks/harmonybrew-integration.md) |
+| 规划/验收 Git transport | [docs/tasks/git-transport.md](docs/tasks/git-transport.md) |
 | 写 ArkTS/C++/Emacs 代码、跑检查 | [docs/development-standards.md](docs/development-standards.md) |
 | 构建、打包 runtime、部署、看日志 | [docs/build-deploy.md](docs/build-deploy.md) |
 | 人工验收、回归测试 | [docs/testing/manual-feature-matrix.md](docs/testing/manual-feature-matrix.md) |
@@ -72,6 +83,15 @@ scripts/check-abi.sh
 
 # per-frame 约束
 scripts/check-per-frame.sh
+
+# bundled ELF 程序（clean-build 会调用；HAP libs + stubs + exec shim，含 busybox/sqlite3/git）
+# 默认 shell 在 emacs/lisp/term/ohos-win.el（改为 ash 后需 build-emacs-ohos.sh）
+ARCH=aarch64 scripts/build-native-exec.sh
+
+# bundled ELF 验收：宿主机 loader + qemu-user aarch64 loader + 设备自检
+# （设备部分会安装 dist/ 里的最新 HAP 并从 hilog 读自检报告）
+scripts/verify-bundled-elf.sh
+scripts/verify-bundled-elf.sh --host --qemu      # 不需要设备
 
 # 干净构建（推荐）
 ARCH=aarch64 scripts/clean-build.sh

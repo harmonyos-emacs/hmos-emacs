@@ -91,6 +91,9 @@ ARCH="$ARCH" BUILD="$BUILD" scripts/build-libemacs-gui.sh
 # The runtime is assembled from this checkout; no externally installed Emacs
 # tree is required.  Do not reuse a tarball from another source revision: its
 # Lisp may not match the freshly built libemacs_gui.so.
+echo "== build bundled native-exec programs"
+ARCH="$ARCH" scripts/build-native-exec.sh
+
 echo "== assemble runtime ($RUNTIME_BUILD)"
 ARCH="$ARCH" scripts/build-runtime-stage.sh "$ARCH"
 echo "== pack runtime"

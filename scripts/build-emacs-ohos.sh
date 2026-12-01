@@ -102,9 +102,14 @@ if [ "$ARCH" = x86_64 ]; then
   # The x86_64 emulator PoC has no cross gnutls/gmp tree.  Use the
   # bundled terminfo stubs and skip optional TLS/modules/XML/SQLite.
   CONFIGURE_ARGS+=(--without-gnutls --without-modules --without-xml2 --without-sqlite3)
-  LDFLAGS="--sysroot=$SYSROOT -L$BUILD/stubs"
+  # The renderer is built per ABI into the HAP native library directory
+  # (scripts/build-ohos-render.sh), so that directory stays on the link
+  # path for this architecture as well.
+  LDFLAGS="--sysroot=$SYSROOT -L$BUILD/stubs -L$REPO/app/entry/libs/$ABI"
   LIBS="-ltinfo -lnative_drawing -lnative_window -lnative_buffer -lhilog_ndk.z -lohos_render -lc++_shared"
-  CPPFLAGS=""
+  # ohosimage.c decodes SVG with the vendored nanosvg, so its include
+  # path is needed for this architecture as well.
+  CPPFLAGS="-I$REPO/third_party/nanosvg"
 fi
 
 # Image decoders.  The sysroot only carries zlib, so PNG comes from the

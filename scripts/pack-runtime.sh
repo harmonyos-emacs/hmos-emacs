@@ -72,8 +72,12 @@ fi
 
 # Normalize tar metadata and gzip header so the same staged tree produces the
 # same archive bytes on repeated clean builds.
+ENTRIES="lisp leim etc"
+if [ -d "$STAGE/libexec" ]; then
+  ENTRIES="$ENTRIES libexec"
+fi
 tar -cf - --sort=name --mtime='UTC 1970-01-01' --owner=0 --group=0 \
-    --numeric-owner -C "$STAGE" lisp leim etc \
+    --numeric-owner -C "$STAGE" $ENTRIES \
   | gzip -n > "$OUT"
 RUNTIME_SHA=$(sha256sum "$OUT" | awk '{print $1}')
 RUNTIME_SIZE=$(stat -c '%s' "$OUT")
@@ -88,7 +92,7 @@ cat > "$MANIFEST" <<EOF
   "runtime_sha256": "$RUNTIME_SHA",
   "runtime_bytes": $RUNTIME_SIZE,
   "stage_dir": "$STAGE_REAL",
-  "entries": ["lisp", "leim", "etc"]
+  "entries": [$(printf '"%s", ' $ENTRIES | sed 's/, $//')]
 }
 EOF
 

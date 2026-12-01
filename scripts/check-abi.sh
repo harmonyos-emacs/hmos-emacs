@@ -9,7 +9,13 @@ set -euo pipefail
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 . "$REPO/scripts/env.sh"
 NM=${NM:-$CT/sdk/default/openharmony/native/llvm/bin/llvm-nm}
-ABI=${ARCH:-arm64-v8a}
+# ARCH names the CPU, the HAP native library directory uses the ABI name.
+case "${ARCH:-aarch64}" in
+  aarch64) DEFAULT_ABI=arm64-v8a ;;
+  x86_64)  DEFAULT_ABI=x86_64 ;;
+  *)       DEFAULT_ABI=${ARCH:-arm64-v8a} ;;
+esac
+ABI=${ABI:-$DEFAULT_ABI}
 GUI=${GUI:-$REPO/app/entry/libs/$ABI/libemacs_gui.so}
 ENTRY=${ENTRY:-$REPO/app/entry/build/default/intermediates/cmake/default/obj/$ABI/libentry.so}
 

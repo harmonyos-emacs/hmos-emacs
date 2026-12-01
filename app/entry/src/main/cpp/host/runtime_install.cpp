@@ -422,7 +422,8 @@ InstallThread (void *)
     {
       /* The tarball owns these trees: start from a clean copy so a file it
          no longer ships cannot linger (B-16).  `home' is kept.  */
-      const char *owned[] = { "/lisp", "/leim", "/etc", "/terminfo" };
+      const char *owned[]
+          = { "/lisp", "/leim", "/etc", "/terminfo", "/libexec" };
       for (const char *sub : owned)
         RemoveTree (g_install.dir + sub);
       ExtractTarGz (g_install.tar, g_install.dir, err);

@@ -137,6 +137,10 @@ app_package_runtime_stale() {
 
 app_package_prepare_runtime() {
   local arch=${1:-}
+  # Bundled tools are signed HAP libraries plus runtime/libexec stubs.  Build
+  # them before deciding whether the runtime tarball needs reassembly so both
+  # the HAP libs and the stubs come from the current sources.
+  ARCH="$arch" "$REPO/scripts/build-native-exec.sh" >/dev/null || return 1
   if app_package_runtime_stale; then
     app_package_log "assembling runtime"
     ARCH="$arch" "$REPO/scripts/build-runtime-stage.sh" "$arch" >/dev/null || return 1

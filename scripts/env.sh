@@ -9,8 +9,22 @@ ENV_REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 export REPO
 
 # Optional machine-local values; never committed.
+#
+# A value given in the caller's environment always wins over the
+# machine-local default: the documented invocations are
+# "ARCH=x86_64 scripts/build-emacs-ohos.sh" and "TARGET=<host>
+# scripts/deploy.sh", and both have to keep working when .env.local
+# pins ARCH or TARGET for the primary device.
+ENV_PRESET=$(env | grep -E '^(ARCH|TARGET|CT|OHOS_SDK|HDC|JAVA_HOME|BUILD_ROOT|HOSTBUILD|DEBUG_[A-Z_]*|RELEASE_[A-Z_]*)=' || true)
 if [ -f "$REPO/.env.local" ]; then
   . "$REPO/.env.local"
+fi
+if [ -n "$ENV_PRESET" ]; then
+  while IFS= read -r _env_line; do
+    [ -n "$_env_line" ] || continue
+    export "$_env_line"
+  done <<< "$ENV_PRESET"
+  unset _env_line
 fi
 
 # HarmonyOS Command Line Tools.  Prefer OHOS_CT/CT; otherwise discover a

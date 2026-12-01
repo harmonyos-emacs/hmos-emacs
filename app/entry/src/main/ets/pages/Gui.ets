@@ -136,6 +136,8 @@ struct Gui {
   private dumpViaAbility: boolean = false;
   private dumpTicks: number = 0;
   private timer: number = -1;
+  private selftestTimer: number = -1;
+  private selftestPublished: boolean = false;
   private publishDisplayMetrics(): void {
     try {
       const d = display.getDefaultDisplaySync();
@@ -214,12 +216,18 @@ struct Gui {
       return;
     }
     this.startupPermissionsAsked = true;
-    const permissions: Array<Permissions> = [
-      'ohos.permission.READ_PASTEBOARD',
-      'ohos.permission.READ_WRITE_DOCUMENTS_DIRECTORY',
-      'ohos.permission.READ_WRITE_DESKTOP_DIRECTORY',
-      'ohos.permission.READ_WRITE_DOWNLOAD_DIRECTORY'
-    ];
+    /* The selftest demo runs headless from hdc and must not raise the
+       system Documents/Desktop/Download folder picker, which is modal and
+       blocks automated input/screenshots.  Normal starts keep the full
+       set.  */
+    const permissions: Array<Permissions> = this.demo === 'selftest'
+      ? ['ohos.permission.READ_PASTEBOARD']
+      : [
+        'ohos.permission.READ_PASTEBOARD',
+        'ohos.permission.READ_WRITE_DOCUMENTS_DIRECTORY',
+        'ohos.permission.READ_WRITE_DESKTOP_DIRECTORY',
+        'ohos.permission.READ_WRITE_DOWNLOAD_DIRECTORY'
+      ];
     try {
       const atManager = abilityAccessCtrl.createAtManager();
       const result = await atManager.requestPermissionsFromUser(ctx, permissions);
@@ -228,15 +236,17 @@ struct Gui {
         hilog.info(0x0000, 'arkui.gui',
           'permission %{public}s granted=%{public}s', permissions[i], granted);
       }
-      try {
-        hilog.info(0x0000, 'arkui.gui',
-          'user dirs desktop=%{public}s documents=%{public}s download=%{public}s',
-          Environment.getUserDesktopDir(), Environment.getUserDocumentDir(),
-          Environment.getUserDownloadDir());
-      } catch (e) {
-        const err = e as BusinessError;
-        hilog.error(0x0000, 'arkui.gui',
-          'user dirs failed code=%{public}d message=%{public}s', err.code, err.message);
+      if (this.demo !== 'selftest') {
+        try {
+          hilog.info(0x0000, 'arkui.gui',
+            'user dirs desktop=%{public}s documents=%{public}s download=%{public}s',
+            Environment.getUserDesktopDir(), Environment.getUserDocumentDir(),
+            Environment.getUserDownloadDir());
+        } catch (e) {
+          const err = e as BusinessError;
+          hilog.error(0x0000, 'arkui.gui',
+            'user dirs failed code=%{public}d message=%{public}s', err.code, err.message);
+        }
       }
     } catch (e) {
       const err = e as BusinessError;
@@ -413,6 +423,12 @@ struct Gui {
         + ' (goto-char (point-min)) (xterm-mouse-mode 1))';
     } else if (this.demo === 'osc52') {
       args += '\n--eval\n(send-string-to-terminal "\u001b]52;c;Y2xpcGJvYXJkLXRlc3Q=\u0007")';
+    } else if (this.demo === 'selftest') {
+      /* On-device acceptance test for bundled ELF execution.  The
+         report is written to $HOME/ohos-bundled-elf-selftest.txt.  */
+      args += '\n--eval\n(progn (load (expand-file-name'
+        + ' "ohos-bundled-elf-selftest.el" data-directory) nil t)'
+        + ' (ohos-bundled-elf-selftest))';
     }
     this.status = '正在启动 Emacs…';
     this.publishDisplayMetrics();
@@ -421,6 +437,54 @@ struct Gui {
     this.guiAttached = true;
     this.focusPeerReady = true;
     entry.guiFocus(this.focusState);
+    if (this.demo === 'selftest') {
+      this.watchSelftestReport();
+    }
+  }
+
+  /* Publish the bundled-ELF selftest report to hilog.
+
+     The report is written inside the app sandbox, which the hdc shell
+     user cannot read, so without this step an acceptance run has no
+     machine readable output and the report can only be collected from
+     a screenshot.  The report is emitted in chunks, because hilog
+     truncates long lines.  */
+  private watchSelftestReport(): void {
+    if (this.selftestTimer >= 0) {
+      return;
+    }
+    this.selftestTimer = setInterval(() => {
+      this.publishSelftestReport();
+    }, 2000);
+  }
+
+  private publishSelftestReport(): void {
+    if (this.selftestPublished) {
+      return;
+    }
+    const path = this.runtime + '/home/ohos-bundled-elf-selftest.txt';
+    let text = '';
+    try {
+      text = entry.fileRead(path);
+    } catch (e) {
+      return;
+    }
+    if (!text || text.indexOf('SUMMARY') < 0) {
+      return;
+    }
+    this.selftestPublished = true;
+    if (this.selftestTimer >= 0) {
+      clearInterval(this.selftestTimer);
+      this.selftestTimer = -1;
+    }
+    /* One hilog record per report line: a record has a size limit, and
+       a line oriented log is easier to diff and to grep.  */
+    const lines = text.split('\n');
+    hilog.info(0x0000, 'selftest', 'REPORT-BEGIN');
+    for (let i = 0; i < lines.length; i++) {
+      hilog.info(0x0000, 'selftest', '%{public}s', lines[i]);
+    }
+    hilog.info(0x0000, 'selftest', 'REPORT-END');
   }
 
   /* Draw work and host-event draining are event-driven through the native
