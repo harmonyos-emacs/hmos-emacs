@@ -243,7 +243,7 @@ ARCH=aarch64 scripts/build-debug-app.sh
 TARGET=<hdc-target> ARCH=aarch64 scripts/deploy.sh
 
 # 安装指定的已签名 HAP
-TARGET=<hdc-target> scripts/deploy.sh --hap dist/Homacs-1.0.4-release.hap
+TARGET=<hdc-target> scripts/deploy.sh --hap dist/Homacs-1.0.5-release.hap
 
 # 彻底删除应用（默认连数据一起删；--keep-data 保留数据）
 TARGET=<hdc-target> scripts/deploy.sh --uninstall
@@ -404,7 +404,7 @@ RELEASE_APP_CERT=$PWD/refs/release/release-cert1.cer \
 RELEASE_KEYSTORE=$PWD/refs/release/emacs-hmos-release.p12 \
 RELEASE_KEY_ALIAS=emacs_release ALLOW_DEVICE_BOUND_RELEASE=1 \
 ARCH=aarch64 scripts/build-release-app.sh
-# uninstall 旧包（provision 类型不同）后安装 dist/Homacs-1.0.4-release.hap
+# uninstall 旧包（provision 类型不同）后安装 dist/Homacs-1.0.5-release.hap
 ```
 
 2026-11-27 实测 `SUMMARY pass=54 fail=0`（含 busybox、默认 ash shell、
