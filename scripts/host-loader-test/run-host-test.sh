@@ -39,7 +39,7 @@ echo "== build loader and test driver with $CC"
   "$HERE/loader-host-test.c" "$REPO/emacs/src/ohosproc.c"
 
 echo "== build test programs"
-TOOLS=$REPO/app/native-exec/tools
+TOOLS=$REPO/tests/native-exec/tools
 "$CC" -O1 -g -o "$BUNDLE/libohos_exec_hello.so" "$TOOLS/hello.c"
 "$CC" -O1 -g -static -o "$BUNDLE/libohos_exec_hello_static.so" "$TOOLS/hello.c"
 "$CC" -O1 -g -static-pie -o "$BUNDLE/libohos_exec_hello_pie.so" "$TOOLS/hello.c"

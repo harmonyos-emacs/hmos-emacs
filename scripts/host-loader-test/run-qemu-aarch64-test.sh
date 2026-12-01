@@ -55,7 +55,7 @@ echo "== build aarch64 loader and test driver ($TARGET)"
   "$HERE/loader-host-test.c" "$REPO/emacs/src/ohosproc.c"
 
 echo "== build aarch64 test programs"
-TOOLS=$REPO/app/native-exec/tools
+TOOLS=$REPO/tests/native-exec/tools
 "$CC" --target="$TARGET" --sysroot="$N/sysroot" -O1 -g -static \
   -o "$BUNDLE/libohos_exec_hello_static.so" "$TOOLS/hello.c"
 "$CC" --target="$TARGET" --sysroot="$N/sysroot" -O1 -g -static-pie \
