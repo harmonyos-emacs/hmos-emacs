@@ -72,7 +72,7 @@ fi
 
 # Normalize tar metadata and gzip header so the same staged tree produces the
 # same archive bytes on repeated clean builds.
-ENTRIES="lisp leim etc"
+ENTRIES="lisp leim etc share"
 if [ -d "$STAGE/libexec" ]; then
   ENTRIES="$ENTRIES libexec"
 fi

@@ -23,6 +23,11 @@ mkdir -p "$STAGE"
 for d in lisp leim etc; do
   cp -a "$REPO/emacs/$d" "$STAGE/$d"
 done
+# Info manuals are built alongside Emacs; install them where Info looks.
+if [ -d "$REPO/emacs/info" ]; then
+  mkdir -p "$STAGE/share"
+  cp -a "$REPO/emacs/info" "$STAGE/share/info"
+fi
 
 # Bundled ELF programs live next to lisp/ and are what `exec-path'
 # resolves through EMACSPATH.  They are produced by
