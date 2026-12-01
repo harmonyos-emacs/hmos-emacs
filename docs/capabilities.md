@@ -52,6 +52,14 @@
 | 无障碍/读屏 | ⛔ | 未实现 ArkUI accessibility 映射 |
 | 多显示器/DPI 变化 | ⛔ | 单 display，固定 96 dpi |
 | 崩溃隔离 | ⛔ | Emacs 与 UI 同进程；Emacs 崩溃会带崩应用 |
+| 系统程序 subprocess | ✅ | `call-process`/`start-process`/`make-process` 走 `execve`，`/system/bin`、`/bin/sh` 可用 |
+| bundled ELF | ✅ | 工具作为签名 HAP native lib（`libs/<abi>/libohos_exec_*.so`），`runtime/libexec` 只放 stub；`emacs/src/ohosproc.c` 直接文件映射 PT_LOAD |
+| busybox applets | ✅ | third_party busybox 1.37.0（静态），每个 applet 一个 stub；release（profile4）自检 54/54，含 ls/cat/grep/sed/awk/find/tar/sha256sum/ash |
+| 默认 shell | ✅ | `shell-file-name` 默认指向 `runtime/libexec/ash`（busybox ash）；`shell-command`/`M-x shell` 用它；用户可在 init 覆盖 |
+| sqlite3 CLI | ✅ | P1 单进程工具；`libohos_exec_sqlite3.so` + `sqlite3` stub；Emacs `call-process` 可用，shell 不承诺 |
+| git 本地 VC | ✅ | 2.47.1 HAP lib + helper/templates；支持本地 init/add/commit -m/log/diff/status/clone file://；不承诺交互 editor |
+| 通用 exec 层 | ✅ | 动态工具 `LD_PRELOAD`、ash、`/bin/sh` 重定向、vfork、posix_spawnp、git helper |
+| Git transport | ✅ | HTTPS/SSH 客户端 clone/fetch/pull/push；CA、Basic/askpass、proxy、SSH key/known_hosts；不含 server/editor/LFS |
 
 ## 2. 架构限制
 
@@ -108,7 +116,9 @@ selected frame。
 - 三项仍以静态库链接进 `libemacs_gui.so`，版本、来源和 `sha256` 记录在
   `build-manifest.json` 与 [`third_party/versions.json`](../third_party/versions.json)；
 - 仍未启用 native-compilation、modules；沙箱没有 node/python/ffmpeg/mpv/bash
-  等外部程序。依赖这些能力的包只能显示错误态。
+  等外部程序。依赖这些能力的包只能显示错误态；
+- 随 app 分发的 ELF 走 `libexec/` 用户态 loader（见 §2.6），
+  不再受“只能执行 `/system/bin`”的限制。
 
 ### 2.3 Emacs 外部命令支持 
 
@@ -162,6 +172,84 @@ selected frame。
   弹一次用户确认；
 - 不带上述 ACL 的 Profile 安装会报 `9568289 grant request permissions failed`。
 
+
+### 2.6 外部程序与 bundled ELF
+
+`runtime/libexec/` 随 HAP 分发（只含 stub），`exec-path` 直接包含它：
+
+```elisp
+(call-process "hello" nil t nil "arg")
+(start-process "sleep" "*sleep*" "sleep" "30")
+```
+
+实现边界：
+
+- 工具本体是签名 HAP native lib（`libs/arm64/libohos_exec_*.so`）；
+  `runtime/libexec/<name>` 是 0755 stub，内容为
+  `OHOS-BUNDLE/1` + lib 名；
+- OHOS 沙箱拒绝 execve app 私有文件；release 还拒绝匿名
+  `mprotect(PROT_EXEC)`（实测 EPERM）。loader 在 `fork()` 子进程里
+  **直接从签名 HAP lib 文件映射 PT_LOAD**（text RX、data RW、bss 匿名 RW），
+  不创建任何匿名可执行页；
+- 支持动态 PIE（`PT_INTERP`，解释器缺省回退
+  `/system/lib/ld-musl-aarch64.so.1`）、静态 PIE、静态 ET_EXEC、`#!` 脚本；
+- argv/env/cwd、stdin/stdout/stderr、退出码、信号、同步/异步、pty、
+  `delete-process` 与系统程序行为一致；目标程序可继续 fork/exec 系统程序；
+- release 只接受 stub/签名 HAP lib；app 数据 ELF 的匿名 loader 仅在
+  `EMACS_OHOS_ALLOW_ANON_EXEC=1` 的开发模式下启用；
+- bundled 程序自己再 exec 另一个 stub 仍会被沙箱拒绝（子进程没有 loader）；
+- 动态程序的自定义库：loader 把 bundle lib 目录加入 `LD_LIBRARY_PATH`
+  （C++ 程序因此可加载 `libc++_shared.so`）；
+- 设备内自检：`aa start ... --ps demo selftest`，报告写到
+  `$HOME/ohos-bundled-elf-selftest.txt`，同时由 ArkTS 页面按行写入 hilog
+  （tag `selftest`），便于脚本判定；release profile4 实测 54/54。
+- loader 逻辑另有离线验证：`scripts/host-loader-test/run-host-test.sh`
+  （Linux x86_64）与 `run-qemu-aarch64-test.sh`（qemu-user + OHOS 工具链）。
+
+### 2.7 busybox（third_party）
+
+busybox 1.37.0 以**单个静态二进制**交付（`libs/arm64/libohos_exec_busybox.so`），
+`runtime/libexec` 为 `busybox` 和每个 applet 生成 stub：
+
+```elisp
+(call-process "busybox" nil t nil "ls" "-l")
+(call-process "grep" nil t nil "pattern" "file")
+(start-process "tar" "*tar*" "tar" "-tf" "a.tar")
+```
+
+- 构建：`scripts/build-ohos-busybox.sh`，固定
+  `app/native-exec/busybox-ohos.config`，静态编译；
+- **SUID 关闭**：默认配置的 `setgid/setuid` 在 app seccomp 下会 SIGSYS，
+  关闭 `FEATURE_SUID` 后 applet 才能启动；
+- 与自研工具同名的 applet（`cat`/`sleep`/`exit`）保留自研实现；busybox
+  版本用 `busybox cat`；
+- `ash` 的 builtin 和 `NOEXEC` applet 可在进程内运行；普通 applet 的管道
+  仍需要 exec（app 私有文件被拒绝），所以 `ash -c "ls ..."` 可用，
+  `ash -c "echo ... | base32"` 不可用；
+- 部分需要 root/网络/内核权限的 applet 在沙箱中会失败；svc 类不可用；
+- 自检覆盖 `echo`/`cat`/`ls`/`grep`/`awk`/`sed`/`sha256sum`/`ash`/`tar`/`find`
+  （release profile4，54/54）；
+- 许可证 GPL-2.0-only，源码归档在 `third_party/src/`，见
+  `THIRD_PARTY_NOTICES.md`。
+
+### 2.8 默认 shell（busybox ash）
+
+`lisp/term/ohos-win.el` 在 `runtime/libexec/ash` 可执行、且 `shell-file-name`
+仍是系统默认（`/bin/sh`、`/system/bin/sh`）时，把它设为默认 shell，并把
+`runtime/libexec` 追加到 `PATH`（系统目录优先）：
+
+```elisp
+shell-file-name        ; => ".../runtime102/libexec/ash"
+(shell-command-to-string "uname -a")
+```
+
+- `shell-command`、`async-shell-command`、`M-x shell` 等使用该默认；
+- 用户可在 `.emacs`/init 中 `(setq shell-file-name "...")` 覆盖；
+- busybox 的 `busybox` applet 通过本地补丁标记为 **NOEXEC**，因此 ash 内
+  `busybox ls`、`busybox grep ...` 可在进程内分发；
+- 直接写普通 applet 名（如 `grep`）仍走 exec，app 私有 stub 被沙箱拒绝；
+  用 `busybox grep`，或依赖 `/system/bin` 系统程序；
+- 交互 ash 已在 pty 上验证（`ash-pty`）；release profile4 自检 54/54。
 
 ## 3. 相关文档
 

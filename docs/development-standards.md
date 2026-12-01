@@ -102,6 +102,30 @@ scripts/check-napi.sh             # NAPI 导出表 ↔ index.d.ts
 - mouse/help-echo 走 Emacs 机制；不在 ArkUI 为每段文本创建组件，不新增 per-text ABI。
 - 新 frame 资源必须绑定生命周期；surface 重建、删除 frame、present 失败都要有日志。
 - 修改 Lisp 后必须重新打 runtime；只重链 `.so` 不够。
+- 新增 `emacs/src/ohos*.c` 必须同时加入 `configure.ac` 的 `OHOS_OBJ`；
+  本仓库的 `configure` 是生成文件（gitignore），clean build 会由 autogen 重新生成。
+- `fork()` 之后的代码（`ohosproc.c` 的 loader）不得使用 malloc/stdio 锁、
+  线程或任何可能与父进程共享状态的 libc 设施；只用 raw syscall、栈内存和
+  无锁函数。目标程序运行前必须重置信号并关闭继承 fd。
+- 新的 bundled 程序放在 `app/native-exec/tools/`，由
+  `scripts/build-native-exec.sh` 编译成 `app/entry/libs/<abi>/libohos_exec_*.so`
+  并在 `runtime/libexec/` 生成 stub；不要在 runtime 里手放 ELF 本体。
+  可执行页必须来自签名 HAP lib/系统 lib，禁止匿名可执行内存；
+  app 数据 ELF 只允许 `EMACS_OHOS_ALLOW_ANON_EXEC=1` 的开发模式。
+- 修改 loader、HAP lib 或 stub 后，用设备内自检
+  （`aa start ... --ps demo selftest`）确认 `SUMMARY pass=54 fail=0`；
+  release 变更需用 device-bound profile4 重跑。
+- loader 改动还要跑离线套件：`scripts/verify-bundled-elf.sh --host --qemu`
+  （宿主机 x86_64 与 qemu-user aarch64），它们直接编译并执行
+  `emacs/src/ohosproc.c`，不需要设备。
+- third_party busybox 只通过 `scripts/build-ohos-busybox.sh` 构建；固定
+  `app/native-exec/busybox-ohos.config` 和 `busybox-compat/`，不要手改
+  `build/` 里的解包树。`FEATURE_SUID` 必须关闭；`make install` 必须带目标
+  `CC/AR/...`（脚本已处理），不要单独运行以免生成 host 二进制。补丁放
+  `third_party/busybox/patches/`，构建脚本会按序应用并计入 stamp。
+- 默认 shell 在 `emacs/lisp/term/ohos-win.el` 里设置（`shell-file-name` +
+  libexec 到 `PATH`）；修改后需 `scripts/build-emacs-ohos.sh` 重建 lisp，
+  不能只重打 runtime。
 
 ### 检查
 
@@ -127,4 +151,5 @@ scripts/check-per-frame.sh
 - [ ] `scripts/check-app-cpp.sh` 通过；
 - [ ] NAPI/ABI 有改动时 `check-napi.sh`、`check-abi.sh` 通过；
 - [ ] 改动 Lisp 时 runtime 已重打并部署；
+- [ ] 改动 subprocess/loader 时 bundled-ELF 自检 `fail=0`；
 - [ ] 对应架构/能力文档和人工测试用例已同步。

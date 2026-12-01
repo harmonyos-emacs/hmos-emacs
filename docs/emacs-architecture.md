@@ -733,3 +733,86 @@ renderer 的接口保持 per-frame，但产品状态不承诺多窗口：
 多 subWindow 的创建、关闭、焦点、IME、菜单和 MW 用例属于实验路径；
 本文不维护第二份设计，能力边界和解除条件见
 [capabilities.md](capabilities.md#4-已知阻塞)。
+
+---
+
+## 19. 子进程与 bundled ELF
+
+系统程序仍走 `execve`；随 app 分发的 ELF 作为签名 HAP native lib，
+由 `runtime/libexec` 的 stub 指向，loader 直接文件映射执行。当前完整
+架构（含通用 exec shim、构建和优缺点）见
+[bundled-elf-architecture.md](bundled-elf-architecture.md)。
+
+### 19.1 分流
+
+```text
+call-process / start-process / make-process
+  → emacs_spawn()
+      argv[0] 在 /data/storage/ 下且是 stub / ELF / #! 脚本？
+        ├─ 否：原有 posix_spawn / vfork + execve（/system/bin 不受影响）
+        └─ 是：fork()（不能用 vfork/posix_spawn，子进程不能共享地址空间）
+             → child_setup()
+                 → ohos_exec_bundled()
+                     ├─ execve 成功（脚本解释器、系统程序）
+                     ├─ stub → ohos_load_bundle_image()
+                     └─ 开发模式 opt-in → ohos_load_bundled()（匿名内存）
+```
+
+`ohos_child_loader` 由 `emacs_spawn` 在 fork 前设置、父进程在 fork 后清零，
+`child_setup` 读取；没有全局锁，也不跨线程共享状态。
+
+### 19.2 loader 语义（`emacs/src/ohosproc.c`）
+
+- stub 格式：`OHOS-BUNDLE/1` + `libohos_exec_<name>.so`；lib 名做白名单
+  校验，只解析到 HAP native lib 目录；
+- 读取 ELF header / program headers，校验 aarch64/小端/ET_EXEC|ET_DYN；
+- 预留 `PROT_NONE` 范围（匿名、不可执行），每个 `PT_LOAD` 用
+  `mmap(fd, RX/RW, MAP_FIXED)` **直接从签名 HAP lib 文件映射**；
+  `.bss` 用匿名 RW；不创建匿名可执行页；
+- 校验 W^X、页重叠、`PT_GNU_STACK`；文件页尾部按 kernel 语义补零；
+- 动态镜像：文件映射 `PT_INTERP`（缺省回退
+  `/system/lib/ld-musl-aarch64.so.1`），以 `AT_BASE` 指向解释器、
+  `AT_PHDR` 指向主镜像的 program headers；
+- 构造内核同款初始栈：argc/argv/envp/auxv、`AT_RANDOM`、`AT_ENTRY`、
+  `AT_PHDR`、`AT_HWCAP`、`AT_SYSINFO_EHDR`，8 MB 栈 + 保护页；
+- 重置全部信号处置/掩码、关闭继承 fd，然后 `br` 到入口；
+- `LD_LIBRARY_PATH` = bundle lib 目录 + 原值，使 bundled C++ 程序能
+  加载 `libc++_shared.so`。
+
+### 19.3 约束
+
+- release 只接受 stub/签名 HAP lib；app 数据 ELF 只在
+  `EMACS_OHOS_ALLOW_ANON_EXEC=1` 的开发模式下走匿名 loader；
+- `fork` 子进程不继承 Emacs 的线程，因此 loader 只用 raw syscall / 无锁
+  的 libc 函数；
+- 动态工具通过 `libohos_exec_preload.so` 再 exec 闭环内命令；静态工具
+  不能 preload，直接 exec stub 仍会被沙箱拒绝；
+- busybox 走同一机制：动态多调用二进制 + 每个 applet 一个 stub；其
+  `.config` 关闭 `FEATURE_SUID`（否则 `setuid/setgid` 在 seccomp 下
+  SIGSYS），并用 `FEATURE_SH_STANDALONE/PREFER_APPLETS` 支持 ash 的
+  builtin/NOEXEC applet；
+- `/system/bin`、`/bin/sh`、`shell-command` 保持原有 exec 路径。
+
+### 19.4 默认 shell
+
+`lisp/term/ohos-win.el` 在 `runtime/libexec/ash` 可执行且 `shell-file-name`
+仍是系统默认时，把 `shell-file-name` 设为 busybox ash，并把 libexec 追加到
+`PATH`。`shell-command`/`M-x shell` 因此使用 ash；用户在 init 里设置
+`shell-file-name` 即可覆盖。busybox 的 `busybox` applet 由本地补丁标记为
+NOEXEC，ash 内 `busybox <applet>` 可在进程内分发；直接写普通 applet 名仍
+需要 exec，会被沙箱拒绝。
+
+### 19.5 自检
+
+```bash
+hdc shell aa start -b emacs.hmos.org -a EntryAbility --ps demo selftest
+hdc shell "hilog -x -T selftest" | grep -a "SUMMARY pass="
+```
+
+报告逐项 PASS/FAIL，末行 `SUMMARY pass=N fail=M`。报告文件在 app 沙箱里，
+`hdc shell` 读不到，所以 ArkTS 页面在自检模式下把报告按行写入 hilog
+（tag `selftest`），验收脚本据此判定。release（profile4）实测
+`pass=54 fail=0`（含 busybox applet 与映射审计）。任务背景和真机沙箱实测见
+[`tasks/bundled-elf.md`](tasks/bundled-elf.md)。
+
+---

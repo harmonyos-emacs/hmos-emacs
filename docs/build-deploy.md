@@ -41,6 +41,10 @@ TARGET=<hdc-target>
 # BUILD_ROOT=$PWD/build          # 可选，默认就是仓库下的 build/
 ```
 
+命令行里给的值优先于 `.env.local`：`ARCH=x86_64 scripts/build-emacs-ohos.sh`
+和 `TARGET=<host> scripts/deploy.sh` 不会被 `.env.local` 里的
+`ARCH`/`TARGET` 覆盖（`scripts/env.sh` 先记住调用环境里已设置的变量）。
+
 先运行：
 
 ```bash
@@ -122,7 +126,8 @@ preflight --build-only
   → build-ohos-render.sh         app/entry/libs/<abi>/libohos_render.a
   → build-emacs-ohos.sh          build/target/<arch>（temacs + .elc）
   → build-libemacs-gui.sh        app/entry/libs/<abi>/libemacs_gui.so
-  → build-runtime-stage.sh       build/runtime/<arch>
+  → build-native-exec.sh         HAP libs + stubs（含 busybox，首次会编译）
+  → build-runtime-stage.sh       build/runtime/<arch>（libexec/ 只含 stub）
   → pack-runtime.sh
   → write-build-manifest.sh      build/target/<arch>/build-manifest.json
 ```
@@ -302,12 +307,55 @@ runtime 包由 `scripts/build-runtime-stage.sh` 从**本仓库**
 ```text
 /data/app/el2/100/base/emacs.hmos.org/haps/entry/files/runtime102/
   lisp/ leim/ etc/
-  home/.emacs
+  libexec/               stub（OHOS-BUNDLE/1 + lib 名），不是 ELF 本体
+  home/                  HOME（.emacs、缓存、自检报告）
   runtime.stamp
   emacs-stderr.txt
 ```
 
+工具本体由 `scripts/build-native-exec.sh` 从 `app/native-exec/tools/`
+交叉编译并放进 `app/entry/libs/<abi>/libohos_exec_*.so`（随 HAP 签名）；
+`runtime/libexec/` 只生成同名 stub。它同时调用
+`scripts/build-ohos-busybox.sh`，把 busybox 1.37.0 编译成
+`libohos_exec_busybox.so`，并为 364 个 applet 生成 stub。release 下 loader
+直接文件映射签名 HAP lib，不使用匿名可执行内存。源码、配置和产物说明见
+[tasks/bundled-elf.md](tasks/bundled-elf.md)。
+
 强制重建 runtime 并重新打 HAP（源码比 tarball 新时本来也会自动重建）：
+
+busybox 单独构建/强制重建：
+
+```bash
+ARCH=aarch64 scripts/build-ohos-busybox.sh
+BUSYBOX_REBUILD=1 ARCH=aarch64 scripts/build-ohos-busybox.sh
+```
+
+固定配置在 `app/native-exec/busybox-ohos.config`；OHOS 的 musl/linux 头
+冲突由 `app/native-exec/busybox-compat/` 处理。`FEATURE_SUID` 必须关闭，
+否则 applet 启动时的 `setuid/setgid` 会被 seccomp 杀掉（SIGSYS）。本地补丁
+`third_party/busybox/patches/0001-busybox-applet-noexec.patch` 把 busybox
+applet 标记为 NOEXEC，使 ash 内 `busybox <applet>` 可用。
+
+默认 shell 由 `emacs/lisp/term/ohos-win.el` 设置：`shell-file-name` 指向
+`runtime/libexec/ash`（用户可在 init 覆盖），`PATH` 追加 libexec。
+
+`build-native-exec.sh` 还会构建 P1/P2 工具：
+
+- `scripts/build-ohos-sqlite3-cli.sh`：sqlite amalgamation → 
+  `libohos_exec_sqlite3.so` + `sqlite3` stub；
+- `scripts/build-ohos-git.sh`：git 2.47.1（本地 VC）→ 
+  `libohos_exec_git.so` + `git` stub；关闭 remote helper、curl、openssl、
+  expat、gettext、pthread。
+
+这些工具只供 Emacs 直接 spawn，不在 shell 中承诺。不要复制 sysroot 的
+`libz.so` 到 HAP libs（链接 stub 会遮蔽系统 zlib，导致启动崩溃）。
+
+`scripts/build-ohos-libcurl.sh` 构建 static libcurl（GnuTLS backend），链入
+`git-remote-http`；`scripts/build-ohos-exec-shim.sh` 构建
+`libohos_exec_preload.so`；loader 会给
+每个动态 bundled 程序注入 `LD_PRELOAD`，使 shell/git helper 的 execve 走同一
+loader。busybox 已改为动态构建；静态第三方工具仍需重链/补丁。
+
 
 ```bash
 ARCH=$ARCH FORCE_RUNTIME=1 scripts/build-debug-app.sh
@@ -317,6 +365,50 @@ TARGET=$TARGET ARCH=$ARCH scripts/deploy.sh
 > 设备上 `TERM=dumb`，且只有 GUI terminal（没有 tty terminal），因此 runtime
 > 不再分发 terminfo；`TERMINFO` 环境变量仍指向 `runtime/terminfo`，但当前
 > 启动路径不会读取它。
+
+### 4.1 bundled ELF 自检
+
+```bash
+$HDC -t $TARGET shell aa force-stop emacs.hmos.org
+$HDC -t $TARGET shell aa start -b emacs.hmos.org -a EntryAbility \
+    --ps demo selftest
+$HDC -t $TARGET shell "hilog -x -T selftest" | grep -a "SUMMARY pass="
+```
+
+`--ps demo selftest` 会跳过 Documents/Desktop/Download 的权限请求和
+`Environment` 调用，避免系统文件夹选择模态框阻塞自动化；正常启动不受影响。
+最后一行应为 `SUMMARY pass=54 fail=0`（末尾另有 `FAILED:` 名单）。失败项会带 expected/actual；
+loader 的具体错误还会写到该进程的 stderr（`emacs-stderr.txt`）。
+
+报告文件本身在 app 沙箱里（`$HOME/ohos-bundled-elf-selftest.txt`），
+`hdc shell` 的用户读不到，所以自检模式下 ArkTS 页面会把整份报告按行写到
+hilog（tag `selftest`，`REPORT-BEGIN`/`REPORT-END` 之间是正文）；上面的
+命令据此取末行汇总。
+
+一键验收（安装 → 启动 → 读报告 → 判定）：
+
+```bash
+ARCH=aarch64 scripts/verify-bundled-elf.sh --device      # 只跑设备
+scripts/verify-bundled-elf.sh                            # 宿主机 + qemu + 设备
+```
+
+loader 逻辑还有两套不需要设备的离线套件（直接编译并执行
+`emacs/src/ohosproc.c`）：`scripts/host-loader-test/run-host-test.sh`
+（Linux x86_64）和 `run-qemu-aarch64-test.sh`（qemu-user + OHOS 工具链）。
+
+release（device-bound profile4）验证方式：
+
+```bash
+RELEASE_PROFILE=$PWD/refs/release/Realess-profile4-mydevRelease.p7b \
+RELEASE_APP_CERT=$PWD/refs/release/release-cert1.cer \
+RELEASE_KEYSTORE=$PWD/refs/release/emacs-hmos-release.p12 \
+RELEASE_KEY_ALIAS=emacs_release ALLOW_DEVICE_BOUND_RELEASE=1 \
+ARCH=aarch64 scripts/build-release-app.sh
+# uninstall 旧包（provision 类型不同）后安装 dist/Homacs-1.0.4-release.hap
+```
+
+2026-11-27 实测 `SUMMARY pass=54 fail=0`（含 busybox、默认 ash shell、
+动态非 PIE 镜像与 loader 映射审计）。
 
 ## 5. 日志与诊断
 

@@ -56,6 +56,7 @@ window 管理，不创建新的 XComponent。
 │  ohosmenu.c     menu bar / popup / dialog                         │
 │  ohosselect.c   clipboard / request                               │
 │  ohosfont.c     font/fontset 与 glyph 栅格化                      │
+│  ohosproc.c     bundled ELF file-map loader / subprocess 分流     │
 │                                                                  │
 │  libohos_render.a（静态链接）                                     │
 │    surface 状态、bitmap/canvas、字体/图像缓存、present             │

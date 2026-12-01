@@ -51,6 +51,12 @@
 | F-34 | Eww HTML 解析 | ✅ | `eww-open-file` / `eww` | libxml2 2.12.10；`libxml-parse-html-region` 可用 |
 | F-35 | HTTPS（GnuTLS） | ✅ | `eww "https://..."`、`url-retrieve` | GnuTLS 3.8.9；不加载 `tls.el`；只信任 HAP 内 CA bundle |
 | F-36 | SQLite | ✅ | `M-:` eval `sqlite-*` | SQLite 3.54.1；`sqlite-load-extension` 不可用（策略关闭） |
+| F-37 | bundled ELF 子进程 | ✅ | `call-process`/`start-process` 调 `libexec/` stub | 工具本体是签名 HAP lib；loader 文件映射 PT_LOAD；release profile4 54/54 |
+| F-38 | busybox 工具集 | ✅ | `busybox`/`ls`/`grep`/`tar` 等 applet | 静态多调用二进制 + 每 applet stub；ash builtin/NOEXEC 可用；普通 applet 管道需 exec，受沙箱限制 |
+| F-39 | 默认 shell ash | ✅ | `shell-file-name` 指向 libexec/ash；`M-x shell`/`shell-command` | ash builtin、`busybox <applet>`、pty 已验证；用户可在 init 覆盖 |
+| F-40 | sqlite3 CLI | ✅ | `M-: (call-process "sqlite3" ... "select 1;")` | P1 单进程工具；不在 shell 承诺 |
+| F-41 | git 本地 VC | ✅ | `C-x v v`/`C-x v =`/`C-x v l` 或直接 `call-process "git"` | P2 单二进制；仅本地工作流，remote helper 不支持 |
+| F-38 | 系统程序子进程回归 | ✅ | `/system/bin/sh`、`shell-command` | 仍走 `execve`，不经 loader |
 
 ## 3. 手动测试用例
 
@@ -413,6 +419,60 @@ M-: (sqlite-select db "select sqlite_version()") RET
 - `M-: (fboundp 'sqlite-load-extension) RET` 为 `nil`（`SQLITE_OMIT_LOAD_EXTENSION`）；
 - 数据库文件落在沙箱可写目录（`$HOME`），关闭 Emacs 后可重新打开。
 
+### F-37 bundled ELF 子进程
+
+**步骤（设备内自检）**
+
+```bash
+HDC=$CT/sdk/default/openharmony/toolchains/hdc
+$HDC -t $TARGET shell aa force-stop emacs.hmos.org
+$HDC -t $TARGET shell aa start -b emacs.hmos.org -a EntryAbility \
+    --ps demo selftest
+# 报告文件在 app 沙箱里，hdc shell 读不到；ArkTS 页面会把它按行写进 hilog
+$HDC -t $TARGET shell "hilog -x -T selftest" | grep -a "SUMMARY pass="
+```
+
+**步骤（交互）**
+
+```elisp
+M-: (call-process "hello" nil t nil "arg one" "中文") RET
+M-: (call-process "hello-static" nil t) RET
+M-: (call-process "hello-pie" nil t) RET
+M-: (call-process "cpphello" nil t) RET
+M-: (let ((default-directory (getenv "HOME"))) (call-process "hello" nil t)) RET
+M-x shell-command RET echo still-ok RET
+```
+
+**预期**
+
+- 自检报告逐项 `PASS`，末行 `SUMMARY pass=54 fail=0`（含 busybox、动态非 PIE 镜像、映射审计）；
+- release 验证使用 device-bound profile4 + `ALLOW_DEVICE_BOUND_RELEASE=1` 签名，
+  安装后同样 54/54；
+- `hello` 输出完整 argv（含空格和中文）、`env=`、`cwd=`，退出码 0；
+- 静态/static-pie/C++（`libc++_shared.so`）程序都能执行；
+- 可执行页全部来自 HAP lib/系统 lib，不依赖匿名可执行内存（release 实测）；
+- `call-process-region ... "cat"` 原样回显 stdin；
+- stderr 与 stdout 分离；`exit 7` 让 `call-process` 返回 7；
+- `SIGTERM` 让 `process-exit-status` 为 15，`delete-process` 无残留进程；
+- `/system/bin/sh`、`shell-command` 行为和之前一致；
+- 非 ELF 可执行文件返回 126，并在 stderr 给出 `Exec format error`。
+
+### F-38 系统程序子进程回归
+
+**步骤**
+
+```elisp
+M-: (call-process "/system/bin/echo" nil t nil "sys-ok") RET
+M-: (call-process "/bin/sh" nil t nil "-c" "echo sh-ok") RET
+M-x shell-command RET echo shell-cmd-ok RET
+```
+
+**预期**
+
+- 输出分别为 `sys-ok`、`sh-ok`、`shell-cmd-ok`；
+- 这些路径仍由内核 `execve` 执行，不经过 bundled ELF loader；
+- `process-file` 的退出码透传（`(process-file "/system/bin/sh" nil nil nil "-c" "exit 4")` → 4）。
+
 ### MW-01 ~ MW-14 多窗口用例
 
 > **产品状态：⛔ BLOCKED。** 下表是实验实现的验证结果，不是产品支持承诺。
@@ -458,3 +518,5 @@ TARGET=192.168.102.58:37103 scripts/per-frame-smoke.sh
 - 多 frame 已支持，不再按“单 frame 限制”记录；
 - 失败应记录为“不支持/受限”，不要写成回归 bug。
 
+
+| F-GIT-TRANSPORT | HTTPS/SSH clone/fetch/pull/push；CA/askpass/proxy/known_hosts | 本地 HTTPS/SSH 服务器 + release 50/50 | 见 docs/tasks/git-transport-w4.md |
