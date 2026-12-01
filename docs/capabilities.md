@@ -218,7 +218,7 @@ busybox 1.37.0 以**单个静态二进制**交付（`libs/arm64/libohos_exec_bus
 ```
 
 - 构建：`scripts/build-ohos-busybox.sh`，固定
-  `app/native-exec/busybox-ohos.config`，静态编译；
+  `third_party/busybox/config`，静态编译；
 - **SUID 关闭**：默认配置的 `setgid/setuid` 在 app seccomp 下会 SIGSYS，
   关闭 `FEATURE_SUID` 后 applet 才能启动；
 - 与自研工具同名的 applet（`cat`/`sleep`/`exit`）保留自研实现；busybox

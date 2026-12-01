@@ -119,7 +119,7 @@ scripts/check-napi.sh             # NAPI 导出表 ↔ index.d.ts
   （宿主机 x86_64 与 qemu-user aarch64），它们直接编译并执行
   `emacs/src/ohosproc.c`，不需要设备。
 - third_party busybox 只通过 `scripts/build-ohos-busybox.sh` 构建；固定
-  `app/native-exec/busybox-ohos.config` 和 `busybox-compat/`，不要手改
+  `third_party/busybox/config` 和 `busybox-compat/`，不要手改
   `build/` 里的解包树。`FEATURE_SUID` 必须关闭；`make install` 必须带目标
   `CC/AR/...`（脚本已处理），不要单独运行以免生成 host 二进制。补丁放
   `third_party/busybox/patches/`，构建脚本会按序应用并计入 stamp。

@@ -330,8 +330,8 @@ ARCH=aarch64 scripts/build-ohos-busybox.sh
 BUSYBOX_REBUILD=1 ARCH=aarch64 scripts/build-ohos-busybox.sh
 ```
 
-固定配置在 `app/native-exec/busybox-ohos.config`；OHOS 的 musl/linux 头
-冲突由 `app/native-exec/busybox-compat/` 处理。`FEATURE_SUID` 必须关闭，
+固定配置在 `third_party/busybox/config`；OHOS 的 musl/linux 头
+冲突由 `third_party/busybox/compat/` 处理。`FEATURE_SUID` 必须关闭，
 否则 applet 启动时的 `setuid/setgid` 会被 seccomp 杀掉（SIGSYS）。本地补丁
 `third_party/busybox/patches/0001-busybox-applet-noexec.patch` 把 busybox
 applet 标记为 NOEXEC，使 ash 内 `busybox <applet>` 可用。

@@ -45,7 +45,7 @@ if ! grep -q OHOS_TILDE_FALLBACK misc.c; then
 fi
 export CC="$LLVM/clang --target=$TRIPLE --sysroot=$SYSROOT"
 export AR="$LLVM/llvm-ar" RANLIB="$LLVM/llvm-ranlib" NM="$LLVM/llvm-nm"
-export CFLAGS="-I$OPENSSL_PREFIX/include -I$SYSROOT/usr/include -I$ROOT/app/native-exec/busybox-compat"
+export CFLAGS="-I$OPENSSL_PREFIX/include -I$SYSROOT/usr/include -I$ROOT/third_party/busybox/compat"
 export LDFLAGS="-L$OPENSSL_PREFIX/lib -L$SYSROOT/usr/lib/$TRIPLE"
 ./configure --host="$CONFIGURE_HOST" \
   --with-ssl-dir="$OPENSSL_PREFIX" --with-zlib="$SYSROOT/usr" \

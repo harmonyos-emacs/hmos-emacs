@@ -24,8 +24,8 @@ app/          Homacs HAP 工程（bundle: emacs.hmos.org）
   entry/src/main/cpp/           libentry.so：NAPI、XComponent、surface/输入桥
   entry/src/main/ets/           ArkTS：GUI 页面、启动/runtime 安装
   native-exec/tools/            随 HAP libs 分发、runtime/libexec stub 指向的程序源码
-  native-exec/busybox-ohos.config       busybox 固定配置（third_party）
-  native-exec/busybox-compat/           busybox 的 OHOS 头兼容
+  third_party/busybox/config       busybox 固定配置（third_party）
+  third_party/busybox/compat/           busybox 的 OHOS 头兼容
   certs/                       CA bundle 源文件
 renderer/     per-frame 原生 renderer（静态链接进 libemacs_gui.so）
 scripts/      交叉编译、链接、runtime 打包、打包/签名公共层、部署、检查

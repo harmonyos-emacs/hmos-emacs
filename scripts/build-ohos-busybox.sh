@@ -20,8 +20,8 @@ REPO=$(cd "$(dirname "$0")/.." && pwd)
 . "$REPO/scripts/env.sh"
 ARCH=${ARCH:-aarch64}
 N=$CT/sdk/default/openharmony/native
-COMPAT=$REPO/app/native-exec/busybox-compat
-CONFIG=$REPO/app/native-exec/busybox-ohos.config
+COMPAT=$REPO/third_party/busybox/compat
+CONFIG=$REPO/third_party/busybox/config
 PATCH_DIR=$REPO/third_party/busybox/patches
 
 case "$ARCH" in
