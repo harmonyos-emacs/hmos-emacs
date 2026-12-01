@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "name": "ebrowse",
+  "version": "emacs-31.1",
+  "kind": "command",
+  "source": {
+    "url": "local:emacs/lib-src/ebrowse.c",
+    "sha256": "local",
+    "license": "GPL-3.0-or-later",
+    "license_file": "COPYING"
+  },
+  "exec": {
+    "entries": [
+      {
+        "stub": "ebrowse",
+        "lib": "libohos_exec_ebrowse.so",
+        "linkage": "dynamic"
+      }
+    ]
+  },
+  "tests": [
+    {
+      "argv": [
+        "--version"
+      ],
+      "exit": 0
+    }
+  ],
+  "size_budget_bytes": 2000000
+}

@@ -24,7 +24,6 @@ REPO=$(cd "$(dirname "$0")/.." && pwd)
 . "$REPO/scripts/env.sh"
 ARCH=${ARCH:-aarch64}
 N=$CT/sdk/default/openharmony/native
-SRC=$REPO/app/native-exec/tools
 STUB_OUT=${NATIVE_EXEC_OUT:-$BUILD_ROOT/native-exec/$ARCH}
 MANIFEST=${NATIVE_EXEC_MANIFEST:-$BUILD_ROOT/native-exec/$ARCH.manifest.json}
 
@@ -35,7 +34,6 @@ case "$ARCH" in
 esac
 LIB_OUT=${NATIVE_EXEC_LIBS:-$REPO/app/entry/libs/$ABI}
 
-[ -d "$SRC" ] || { echo "missing $SRC" >&2; exit 1; }
 [ -x "$N/llvm/bin/clang" ] || { echo "missing target clang under $N" >&2; exit 1; }
 
 rm -rf "$STUB_OUT"
@@ -45,64 +43,7 @@ ARCH="$ARCH" "$REPO/scripts/build-ohos-exec-shim.sh" >/dev/null
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 
-CC=("$N/llvm/bin/clang" --target="$TARGET" --sysroot="$N/sysroot"
-    -O2 -Wall -Wextra -s)
-CXX=("$N/llvm/bin/clang++" --target="$TARGET" --sysroot="$N/sysroot"
-     -O2 -Wall -Wextra -s)
-
-# install_tool STUB-NAME LIB-BASE TEMP-BINARY [LINKAGE]
-install_tool() {
-  local name=$1 base=$2 bin=$3 linkage=${4:-dynamic}
-  cp -f "$bin" "$LIB_OUT/libohos_exec_$base.so"
-  chmod 644 "$LIB_OUT/libohos_exec_$base.so"
-  printf 'OHOS-BUNDLE/1\nlibohos_exec_%s.so\n' "$base" > "$STUB_OUT/$name"
-  chmod 755 "$STUB_OUT/$name"
-  printf '{"name":"%s","lib":"libohos_exec_%s.so","linkage":"%s"}\n' \
-    "$name" "$base" "$linkage" >> "$TMP/manifest"
-}
-
-for src in "$SRC"/*.c; do
-  name=$(basename "$src" .c)
-  "${CC[@]}" -o "$TMP/$name" "$src"
-  install_tool "$name" "${name//-/_}" "$TMP/$name" dynamic
-done
-
-# C++ programs link libc++_shared, which already lives in the HAP native
-# library directory; the loader adds that directory to LD_LIBRARY_PATH.
-for src in "$SRC"/*.cpp; do
-  [ -e "$src" ] || continue
-  name=$(basename "$src" .cpp)
-  "${CXX[@]}" -o "$TMP/$name" "$src"
-  install_tool "$name" "${name//-/_}" "$TMP/$name" dynamic
-done
-
-# Linkage variants used to exercise every ELF form the loader supports.
-"${CC[@]}" -static -o "$TMP/hello-static" "$SRC/hello.c"
-install_tool hello-static hello_static "$TMP/hello-static" static
-"${CC[@]}" -static-pie -o "$TMP/hello-pie" "$SRC/hello.c"
-install_tool hello-pie hello_pie "$TMP/hello-pie" static-pie
-# A dynamic, non-PIE executable: ET_EXEC with a PT_INTERP.  The loader has
-# to map it at its linked address and still start the interpreter.
-"${CC[@]}" -no-pie -o "$TMP/hello-nopie" "$SRC/hello.c"
-install_tool hello-nopie hello_nopie "$TMP/hello-nopie" dynamic
-
-# A file name with a space and non-ASCII characters: the loader must treat
-# it as an opaque path, like the kernel does.  The library name itself
-# stays ASCII (it is validated by the loader).
-cp -f "$TMP/hello" "$TMP/hello-cjk"
-install_tool "hello 中文" hello_cjk "$TMP/hello-cjk" dynamic
-
-# Dynamic parent used to test second-level exec through the preload shim.
-"${CC[@]}" -o "$TMP/exec-parent" "$SRC/exec-parent.c"
-install_tool exec-parent exec_parent "$TMP/exec-parent" dynamic
-"${CC[@]}" -o "$TMP/exec-vfork" "$SRC/exec-vfork.c"
-install_tool exec-vfork exec_vfork "$TMP/exec-vfork" dynamic
-"${CC[@]}" -o "$TMP/exec-shim-sh" "$SRC/exec-shim-sh.c"
-install_tool exec-shim-sh exec_shim_sh "$TMP/exec-shim-sh" dynamic
-"${CC[@]}" -o "$TMP/exec-posix-spawn" "$SRC/exec-posix-spawn.c"
-install_tool exec-posix-spawn exec_posix_spawn "$TMP/exec-posix-spawn" dynamic
-"${CC[@]}" -o "$TMP/git-askpass" "$SRC/git-askpass.c"
-install_tool git-askpass git_askpass "$TMP/git-askpass" dynamic
+: > "$TMP/manifest"
 
 # Third-party busybox: one signed library plus one stub per applet.
 BUSYBOX_STUB_DIR="$STUB_OUT" BUSYBOX_LIB_DIR="$LIB_OUT" \
@@ -149,6 +90,9 @@ THIRD_PARTY_STUB_DIR="$STUB_OUT" THIRD_PARTY_LIB_DIR="$LIB_OUT" \
 THIRD_PARTY_STUB_DIR="$STUB_OUT" THIRD_PARTY_LIB_DIR="$LIB_OUT" \
   THIRD_PARTY_MANIFEST="$TMP/manifest.zip" ABI="$ABI" \
   "$REPO/scripts/build-ohos-zip.sh" >/dev/null
+THIRD_PARTY_STUB_DIR="$STUB_OUT" THIRD_PARTY_LIB_DIR="$LIB_OUT" \
+  THIRD_PARTY_MANIFEST="$TMP/manifest.emacs-tools" ABI="$ABI" \
+  "$REPO/scripts/build-ohos-emacs-tools.sh" >/dev/null
 # Manifest is kept outside the stub directory so runtime/libexec contains
 # only the stubs.
 : > "$TMP/manifest.ssh"
@@ -157,7 +101,7 @@ THIRD_PARTY_STUB_DIR="$STUB_OUT" THIRD_PARTY_LIB_DIR="$LIB_OUT" \
 cat "$TMP/manifest" "$TMP/manifest.busybox" "$TMP/manifest.thirdparty" \
   "$TMP/manifest.git" "$TMP/manifest.ssh" "$TMP/manifest.make" \
   "$TMP/manifest.file" "$TMP/manifest.zstd" "$TMP/manifest.zip" \
-  > "$TMP/manifest.all"
+  "$TMP/manifest.emacs-tools" > "$TMP/manifest.all"
 {
   echo '['
   sed 's/^/  /; $!s/$/,/' "$TMP/manifest.all"

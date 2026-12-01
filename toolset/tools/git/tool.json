@@ -31,11 +31,6 @@
         "stub": "git-remote-http",
         "lib": "libohos_exec_git_remote_http.so",
         "linkage": "dynamic"
-      },
-      {
-        "stub": "git-askpass",
-        "lib": "libohos_exec_git_askpass.so",
-        "linkage": "dynamic"
       }
     ]
   },

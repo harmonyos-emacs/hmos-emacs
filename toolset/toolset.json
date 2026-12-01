@@ -23,6 +23,8 @@
     "make",
     "file",
     "zstd",
-    "zip"
+    "zip",
+    "etags",
+    "ebrowse"
   ]
 }
