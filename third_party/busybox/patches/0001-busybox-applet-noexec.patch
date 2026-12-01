@@ -1,0 +1,16 @@
+Mark the busybox multi-call applet NOEXEC so the standalone ash shell can
+run "busybox <applet>" without exec'ing the runtime/libexec stub (the app
+sandbox rejects exec of app-private files).  The inner applet is dispatched
+in-process by busybox_main.  The applet table is generated from the
+//applet: comment below.
+
+--- a/libbb/appletlib.c
++++ b/libbb/appletlib.c
+@@ -761,7 +761,7 @@
+ //usage:#define busybox_trivial_usage NOUSAGE_STR
+ //usage:#define busybox_full_usage ""
+-//applet:IF_BUSYBOX(IF_FEATURE_SH_STANDALONE(IF_FEATURE_TAB_COMPLETION(APPLET(busybox, BB_DIR_BIN, BB_SUID_MAYBE))))
++//applet:IF_BUSYBOX(IF_FEATURE_SH_STANDALONE(IF_FEATURE_TAB_COMPLETION(APPLET_NOEXEC(busybox, busybox, BB_DIR_BIN, BB_SUID_MAYBE, busybox))))
+ int busybox_main(int argc, char **argv) MAIN_EXTERNALLY_VISIBLE;
+ #  else
+ #   define busybox_main(argc,argv) busybox_main(argv)
