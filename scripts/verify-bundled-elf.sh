@@ -114,6 +114,11 @@ if [ "$DO_DEVICE" = 1 ]; then
           "$HDC" -t "$TARGET" shell "hilog -x -T selftest" 2>/dev/null \
             | grep -a ' FAILED \|expected=' | tail -30
         else
+          # Print the per-check results too; the summary alone is not
+          # enough to diagnose a device-only failure.
+          "$HDC" -t "$TARGET" shell "hilog -x -T selftest" 2>/dev/null \
+            | grep -a " $pid " | grep -a 'PASS \|FAIL \|SUMMARY ' \
+            | sed 's/^.*selftest: //' | tail -80
           echo "device selftest: pass=$pass fail=0"
         fi
       fi
