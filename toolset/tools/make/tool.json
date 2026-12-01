@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "name": "make",
+  "version": "4.4.1",
+  "kind": "command",
+  "source": {
+    "url": "https://ftp.gnu.org/gnu/make/make-4.4.1.tar.gz",
+    "sha256": "dd16fb1d67bfab79a72f5e8390735c49e3e8e70b4945a15ab1f81ddb78658fb3",
+    "archive": "third_party/src/make-4.4.1.tar.gz",
+    "license": "GPL-3.0-or-later",
+    "license_file": "COPYING"
+  },
+  "exec": {
+    "entries": [
+      {
+        "stub": "make",
+        "lib": "libohos_exec_make.so",
+        "linkage": "dynamic"
+      }
+    ]
+  },
+  "tests": [
+    {
+      "argv": [
+        "--version"
+      ],
+      "exit": 0
+    }
+  ],
+  "size_budget_bytes": 2000000
+}

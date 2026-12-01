@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "name": "exec-shim",
+  "version": "1",
+  "kind": "runtime",
+  "source": {
+    "url": "local:app/native-exec/exec-shim",
+    "sha256": "local",
+    "archive": null,
+    "license": "GPL-3.0-or-later",
+    "license_file": "LICENSE"
+  },
+  "exec": {
+    "entries": []
+  },
+  "artifacts": [
+    "libohos_exec_preload.so"
+  ],
+  "tests": [],
+  "size_budget_bytes": 1000000
+}

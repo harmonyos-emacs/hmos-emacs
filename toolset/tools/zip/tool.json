@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "name": "zip",
+  "version": "3.0",
+  "kind": "command",
+  "source": {
+    "url": "https://downloads.sourceforge.net/infozip/zip30.tar.gz",
+    "sha256": "f0e8bb1f9b7eb0b01285495a2699df3a4b766784c1765a8f1aeedf63c0806369",
+    "archive": "third_party/src/zip30.tar.gz",
+    "license": "Info-ZIP",
+    "license_file": "LICENSE"
+  },
+  "exec": {
+    "entries": [
+      {
+        "stub": "zip",
+        "lib": "libohos_exec_zip.so",
+        "linkage": "dynamic"
+      }
+    ]
+  },
+  "tests": [
+    {
+      "argv": [
+        "--version"
+      ],
+      "exit": 0
+    }
+  ],
+  "size_budget_bytes": 3000000
+}

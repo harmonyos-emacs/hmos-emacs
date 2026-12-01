@@ -1,0 +1,1854 @@
+{
+  "schema": 1,
+  "name": "busybox",
+  "version": "1.37.0",
+  "kind": "command",
+  "source": {
+    "url": "https://busybox.net/downloads/busybox-1.37.0.tar.bz2",
+    "sha256": "3311dff32e746499f4df0d5df04d7eb396382d7e108bb9250e7b519b837043a4",
+    "archive": "third_party/src/busybox-1.37.0.tar.bz2",
+    "license": "GPL-2.0-only",
+    "license_file": "LICENSE"
+  },
+  "exec": {
+    "entries": [
+      {
+        "stub": "busybox",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "acpid",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "addgroup",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "add-shell",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "adduser",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "adjtimex",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "arch",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "ascii",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "ash",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "awk",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "base32",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "base64",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "basename",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "bc",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "beep",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "blkdiscard",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "blkid",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "blockdev",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "bootchartd",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "bunzip2",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "bzcat",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "bzip2",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "cal",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "chat",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "chattr",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "chgrp",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "chmod",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "chown",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "chpasswd",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "chpst",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "chroot",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "chrt",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "chvt",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "cksum",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "clear",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "cmp",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "comm",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "conspy",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "cp",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "cpio",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "crc32",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "crond",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "crontab",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "cryptpw",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "cttyhack",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "cut",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "date",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "dc",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "dd",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "deallocvt",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "delgroup",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "deluser",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "depmod",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "devmem",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "df",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "dhcprelay",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "diff",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "dirname",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "dmesg",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "dnsd",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "dnsdomainname",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "dos2unix",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "dpkg",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "dpkg-deb",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "du",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "dumpkmap",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "dumpleases",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "echo",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "ed",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "egrep",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "eject",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "env",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "envdir",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "envuidgid",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "expand",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "expr",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "factor",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "fakeidentd",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "fallocate",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "false",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "fatattr",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "fbset",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "fbsplash",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "fdflush",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "fdformat",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "fdisk",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "fgconsole",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "fgrep",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "find",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "findfs",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "flock",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "fold",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "free",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "freeramdisk",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "fsck",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "fsck.minix",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "fsfreeze",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "fstrim",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "fsync",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "ftpd",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "ftpget",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "ftpput",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "fuser",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "getfattr",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "getopt",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "getty",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "grep",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "groups",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "gunzip",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "gzip",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "halt",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "hd",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "hdparm",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "head",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "hexdump",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "hexedit",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "hostid",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "hostname",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "httpd",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "hush",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "hwclock",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "i2cdetect",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "i2cdump",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "i2cget",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "i2cset",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "i2ctransfer",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "id",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "inetd",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "init",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "insmod",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "install",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "ionice",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "iostat",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "ipcrm",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "ipcs",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "kbd_mode",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "kill",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "killall",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "killall5",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "klogd",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "less",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "link",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "linux32",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "linux64",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "linuxrc",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "ln",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "loadfont",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "loadkmap",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "logger",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "login",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "logname",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "logread",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "losetup",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "lpd",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "lpq",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "lpr",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "ls",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "lsattr",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "lsmod",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "lsof",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "lspci",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "lsscsi",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "lsusb",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "lzcat",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "lzma",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "lzop",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "makedevs",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "makemime",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "man",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "md5sum",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "mdev",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "mesg",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "microcom",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "mim",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "mkdir",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "mkdosfs",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "mke2fs",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "mkfifo",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "mkfs.ext2",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "mkfs.minix",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "mkfs.vfat",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "mknod",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "mkpasswd",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "mkswap",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "mktemp",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "modinfo",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "modprobe",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "more",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "mount",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "mountpoint",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "mpstat",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "mt",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "mv",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "nanddump",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "nandwrite",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "nbd-client",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "nc",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "nice",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "nl",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "nmeter",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "nohup",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "nologin",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "nproc",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "nsenter",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "nslookup",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "ntpd",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "od",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "openvt",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "partprobe",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "passwd",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "paste",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "patch",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "pgrep",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "pidof",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "pipe_progress",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "pivot_root",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "pkill",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "pmap",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "popmaildir",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "poweroff",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "powertop",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "printenv",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "printf",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "ps",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "pscan",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "pstree",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "pwd",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "pwdx",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "raidautorun",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "rdate",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "rdev",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "readahead",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "readlink",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "readprofile",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "realpath",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "reboot",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "reformime",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "remove-shell",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "renice",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "reset",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "resize",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "resume",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "rev",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "rm",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "rmdir",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "rmmod",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "rpm",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "rpm2cpio",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "rtcwake",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "run-init",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "run-parts",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "runsv",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "runsvdir",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "rx",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "script",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "scriptreplay",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "sed",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "seedrng",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "sendmail",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "seq",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "setarch",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "setconsole",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "setfattr",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "setfont",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "setkeycodes",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "setlogcons",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "setpriv",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "setserial",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "setsid",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "setuidgid",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "sh",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "sha1sum",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "sha256sum",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "sha3sum",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "sha512sum",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "showkey",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "shred",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "shuf",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "smemcap",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "softlimit",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "sort",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "split",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "ssl_client",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "start-stop-daemon",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "stat",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "strings",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "stty",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "su",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "sulogin",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "sum",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "sv",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "svc",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "svlogd",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "svok",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "swapoff",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "swapon",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "switch_root",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "sync",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "sysctl",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "syslogd",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "tac",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "tail",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "tar",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "taskset",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "tee",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "telnet",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "test",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "tftp",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "tftpd",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "time",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "timeout",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "top",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "touch",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "tr",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "traceroute",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "traceroute6",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "tree",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "true",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "truncate",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "ts",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "tsort",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "tty",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "ttysize",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "tunctl",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "ubiattach",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "ubidetach",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "ubimkvol",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "ubirename",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "ubirmvol",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "ubirsvol",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "ubiupdatevol",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "udpsvd",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "uevent",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "umount",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "uname",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "unexpand",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "uniq",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "unix2dos",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "unlink",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "unlzma",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "unshare",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "unxz",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "unzip",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "uptime",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "usleep",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "uudecode",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "uuencode",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "vi",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "vlock",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "volname",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "watch",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "watchdog",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "wc",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "wget",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "which",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "whoami",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "whois",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "xargs",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "xxd",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "xz",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "xzcat",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "yes",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "zcat",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      },
+      {
+        "stub": "zcip",
+        "lib": "libohos_exec_busybox.so",
+        "linkage": "static"
+      }
+    ]
+  },
+  "tests": [
+    {
+      "argv": [
+        "--help"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "sh",
+        "-c",
+        "echo busybox-ok"
+      ],
+      "stdout": "busybox-ok\\n"
+    }
+  ],
+  "size_budget_bytes": 5000000
+}

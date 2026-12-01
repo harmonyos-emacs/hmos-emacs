@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "name": "sqlite3",
+  "version": "3.54.1",
+  "kind": "command",
+  "source": {
+    "url": "https://www.sqlite.org/2026/sqlite-amalgamation-3540100.zip",
+    "sha256": "0a9c8e34352dad46006aa82836d5383bff9dc6bc9ce5a60553c05aa30e6ad1f9",
+    "archive": "third_party/src/sqlite-amalgamation-3540100.zip",
+    "license": "Public Domain",
+    "license_file": "sqlite3.h"
+  },
+  "exec": {
+    "entries": [
+      {
+        "stub": "sqlite3",
+        "lib": "libohos_exec_sqlite3.so",
+        "linkage": "static"
+      }
+    ]
+  },
+  "tests": [
+    {
+      "argv": [
+        "SELECT 1;"
+      ],
+      "stdout": "1\\n"
+    }
+  ],
+  "size_budget_bytes": 3000000
+}

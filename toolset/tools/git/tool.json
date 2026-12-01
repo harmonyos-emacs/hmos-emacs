@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "name": "git",
+  "version": "2.47.1",
+  "kind": "command",
+  "source": {
+    "url": "https://www.kernel.org/pub/software/scm/git/git-2.47.1.tar.xz",
+    "sha256": "f3d8f9bb23ae392374e91cd9d395970dabc5b9c5ee72f39884613cd84a6ed310",
+    "archive": "third_party/src/git-2.47.1.tar.xz",
+    "license": "GPL-2.0-only",
+    "license_file": "COPYING"
+  },
+  "exec": {
+    "entries": [
+      {
+        "stub": "git",
+        "lib": "libohos_exec_git.so",
+        "linkage": "dynamic"
+      },
+      {
+        "stub": "git-upload-pack",
+        "lib": "libohos_exec_git_upload_pack.so",
+        "linkage": "dynamic"
+      },
+      {
+        "stub": "git-receive-pack",
+        "lib": "libohos_exec_git_receive_pack.so",
+        "linkage": "dynamic"
+      },
+      {
+        "stub": "git-remote-http",
+        "lib": "libohos_exec_git_remote_http.so",
+        "linkage": "dynamic"
+      },
+      {
+        "stub": "git-askpass",
+        "lib": "libohos_exec_git_askpass.so",
+        "linkage": "dynamic"
+      }
+    ]
+  },
+  "tests": [
+    {
+      "argv": [
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "init",
+        "TEST"
+      ],
+      "exit": 0
+    }
+  ],
+  "size_budget_bytes": 20000000
+}

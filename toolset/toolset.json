@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "emacs-hmos-p0",
+  "version": "0.1.0",
+  "abi": "arm64-v8a",
+  "budget_bytes": 80000000,
+  "system_libs": [
+    "libc.so",
+    "libm.so",
+    "libdl.so",
+    "libz.so",
+    "libc++_shared.so",
+    "libunwind.so",
+    "libpthread.so",
+    "librt.so"
+  ],
+  "tools": [
+    "busybox",
+    "git",
+    "ssh",
+    "sqlite3",
+    "exec-shim",
+    "make",
+    "file",
+    "zstd",
+    "zip"
+  ]
+}
