@@ -1,11 +1,5 @@
 # third_party 变更记录
 
-## 2026-11-27（NODE）
-- 新增 **Node.js 24.9.0**（MIT）归档
-  `third_party/src/node-v24.9.0.tar.xz`；
-- configure 支持 `--dest-os=openharmony`；N0 被 OHOS clang 15/libc++
-  的 C++20 ranges 与 zlib ARM CRC 阻塞，需更新工具链后继续。
-
 ## 2026-11-26（OPENSSL/OPENSSH）
 - 新增 **OpenSSL 3.0.16**（Apache-2.0）与 **OpenSSH 9.9p1**（BSD）归档；
 - `scripts/build-ohos-openssl.sh` 构建 static libcrypto；

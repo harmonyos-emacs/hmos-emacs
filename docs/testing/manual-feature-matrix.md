@@ -519,4 +519,4 @@ TARGET=192.168.102.58:37103 scripts/per-frame-smoke.sh
 - 失败应记录为“不支持/受限”，不要写成回归 bug。
 
 
-| F-GIT-TRANSPORT | HTTPS/SSH clone/fetch/pull/push；CA/askpass/proxy/known_hosts | 本地 HTTPS/SSH 服务器 + release 50/50 | 见 docs/tasks/git-transport-w4.md |
+| F-GIT-TRANSPORT | HTTPS/SSH clone/fetch/pull/push；CA/askpass/proxy/known_hosts | 本地 HTTPS/SSH 服务器 + release 50/50 | 见 git transport 验收记录 |
